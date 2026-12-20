@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>服务器未开启</title>
+<style>
+  html, body { margin:0; height:100%; background:#4d0f0b; color:#ffd9d2;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { height:100%; padding:28px; box-sizing:border-box;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; }
+  .big { font-size:22px; font-weight:700; }
+  .msg { font-size:15px; line-height:1.8; opacity:.85; max-width:520px; }
+  .hint { font-size:13px; opacity:.6; line-height:1.7; }
+  button { margin-top:14px; height:46px; padding:0 26px; border-radius:999px; border:0;
+    background:#c62828; color:#fff; font-size:16px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="big">服务器没有打开</div>
+  <div class="msg">电脑端服务当前未运行（或家里网络断开），所以暂时看不到数据。</div>
+  <div class="hint">请确认：① 电脑已开机 ② 已联网登录 ③ 桌面「RJ0 服务」在运行</div>
+  <button onclick="retry()">重试连接</button>
+</div>
+<script>
+  function retry() {
+    try { if (window.RJ0 && RJ0.retry) { RJ0.retry(); return; } } catch (e) {}
+    location.reload();
+  }
+</script>
+</body>
+</html>
