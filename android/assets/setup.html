@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RJ0 · 连接设置</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh; background: #4d0f0b; color: #ffece8;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .box { width: 100%; max-width: 460px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: 2px; }
+  .sub { font-size: 15px; color: rgba(255,255,255,.62); line-height: 1.7; margin-bottom: 26px; }
+  label { font-size: 14px; color: rgba(255,255,255,.62); display: block; margin-bottom: 8px; }
+  input {
+    width: 100%; height: 58px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.08); color: #fff; font-size: 17px; padding: 0 16px; outline: none;
+  }
+  input::placeholder { color: rgba(255,255,255,.38); }
+  button {
+    width: 100%; height: 58px; border-radius: 14px; border: 0; font-size: 18px; font-weight: 700;
+    margin-top: 16px; background: #ffb4a9; color: #4d0f0b; cursor: pointer;
+  }
+  button.ghost { background: transparent; color: #ffb4a9; border: 1px solid rgba(255,180,169,.5); font-weight: 500; }
+  .msg { font-size: 14px; margin-top: 12px; min-height: 20px; line-height: 1.6; }
+  .msg.ok { color: #8fe3a5; }
+  .msg.bad { color: #ffb4a9; }
+  .tip { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.8; margin-top: 22px; }
+  .tip b { color: #ffd7d1; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>RJ0</h1>
+  <div class="sub">第一次使用，先填一下你电脑上后端服务的地址。</div>
+
+  <label>服务器地址</label>
+  <input id="url" value="http://10.176.93.32:8000" placeholder="http://192.168.1.5:8000" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button onclick="go()">连接</button>
+  <button class="ghost" onclick="test()">测试连接</button>
+  <div id="msg" class="msg"></div>
+  <button class="ghost" onclick="quick('http://10.0.2.2:8000')">我用的是模拟器</button>
+
+  <div class="tip">
+    · 手机和电脑要连<b>同一个 Wi-Fi</b><br>
+    · 电脑上先跑：<b>run_server.ps1</b>，并允许防火墙<br>
+    · 地址格式：<b>http://电脑IP:8000</b>（不要带 /app）
+  </div>
+</div>
+<script>
+  const input = document.getElementById("url");
+  try { const cur = RJ0 && RJ0.current(); if (cur) input.value = cur; } catch (e) {}
+  const msg = () => document.getElementById("msg");
+  function norm(v) {
+    v = (v || "").trim();
+    if (!v) return "";
+    if (!/^https?:\/\//.test(v)) v = "http://" + v;
+    return v.replace(/\/+$/, "");
+  }
+  async function test() {
+    const v = norm(input.value);
+    if (!v) { input.focus(); return; }
+    msg().className = "msg";
+    msg().textContent = "测试中…";
+    const t0 = Date.now();
+    try {
+      const r = await fetch(v + "/health", { cache: "no-store" });
+      const j = await r.json();
+      const ms = Date.now() - t0;
+      if (j && j.ok) {
+        msg().className = "msg ok";
+        msg().textContent = `连上了（${ms}ms）· ${j.counts ? j.counts.posts + " 帖" : ""}`;
+      } else {
+        msg().className = "msg bad";
+        msg().textContent = "有响应但不像 RJ0 后端：" + JSON.stringify(j).slice(0, 60);
+      }
+    } catch (e) {
+      msg().className = "msg bad";
+      msg().textContent = "连不上：换 Wi-Fi/流量再试，或检查安全组是否放行该端口";
+    }
+  }
+  function go() {
+    const v = norm(input.value);
+    if (!v) { input.focus(); return; }
+    RJ0.save(v);
+    setTimeout(test, 800);
+  }
+  function quick(u) { input.value = u; RJ0.save(u); }
+  input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+</script>
+</body>
+</html>
