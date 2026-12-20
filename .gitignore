@@ -1,0 +1,22 @@
+# Android 构建产物
+android/build/
+android/*.apk
+android/*.idsig
+android/biz/
+*.apk
+*.aab
+*.dex
+*.class
+
+# 密钥 / 签名
+*.keystore
+*.jks
+*.pem
+*.key
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
