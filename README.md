@@ -1,18 +1,44 @@
-# Tonghuashun_Notification
+<p align="center">
+  <img src="docs/img/icon.png" width="110" alt="RJ0">
+</p>
 
-**同花顺消息提醒助手 · RJ0** —— 把你在同花顺（tonghuashun）关注的大哥（博主）发的帖子**实时推到手机**的 Android App。
+<h1 align="center">RJ0 · 同花顺消息提醒助手</h1>
+
+<p align="center">
+  <b>大哥一发帖，手机立刻弹通知</b> —— 把同花顺关注博主的动态实时推送到手机的 Android App
+</p>
+
+<p align="center">
+  同花顺里关注的大哥一有更新，手机通知栏立刻弹出「谁、几点几分几秒发的、说了什么」；点通知直接进 App 看那条帖子。<br>
+  平时也可以像看日历一样，按日期翻每位大哥当天发了什么。帖子带图时用红色文字提示，点一下即可去同花顺看原图。
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/release-v2.23-blue?style=flat-square" alt="release">
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license">
+  <img src="https://img.shields.io/badge/platform-Android-3ddc84?style=flat-square" alt="platform">
+  <img src="https://img.shields.io/badge/language-Java-orange?style=flat-square" alt="language">
+  <img src="https://img.shields.io/badge/QQ%E7%BE%A4-1141221812-ff9d00?style=flat-square" alt="QQ">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Joshuang7/Tonghuashun_Notification/releases/latest"><b>下载最新版</b></a>
+  · <a href="#它有什么用">功能</a>
+  · <a href="#安装">安装</a>
+  · <a href="#日常使用">使用</a>
+  · <a href="#常见问题">常见问题</a>
+  · <a href="#交流群">QQ群</a>
+</p>
 
 > 搜索关键词：同花顺 / tonghuashun / 同花顺消息提醒 / 同花顺博主推送 / 同花顺 App 通知 / 同花顺动态提醒 / ths notification / 股票博主更新提醒 / A股复盘提醒
 
-一个把你在同花顺关注的大哥（博主）的发言**实时推到手机**的小工具。
+> **免责声明：本应用仅用于信息分享，所有内容不构成任何投资建议。股市有风险，投资需谨慎。**
 
-大哥一发帖，手机通知栏立刻弹出「谁、几点几分几秒发的、说了什么」；点通知直接进 App 看那条帖子。
+<p align="center">
+  <img src="docs/img/calendar.png" width="300" alt="日历首页"><br><sub>日历首页</sub>
+</p>
 
-平时也可以像看日历一样，按日期翻每位大哥当天发了什么。
 
-**免责声明：本应用仅用于信息分享，所有内容不构成任何投资建议。股市有风险，投资需谨慎。**
-
-![日历首页](docs/img/calendar.png)
 
 ---
 
@@ -64,7 +90,9 @@
 | 我的申请 | 找不到想关注的大哥？在这里输入名字点「添加」，提交申请；列表显示「审核中 / 已通过 / 已驳回」 |
 | 设置 | 夜间模式、大字版本、清除本地数据（选日期范围）、同步状态、测试通知、当前版本 |
 
-![帖子页](docs/img/digest.png)
+<p align="center">
+  <img src="docs/img/digest.png" width="300" alt="帖子页"><br><sub>帖子页</sub>
+</p>
 
 ---
 
@@ -235,4 +263,6 @@ cd android
 
 **RJ0 疑惑交流群：1141221812**
 
-![RJ0 疑惑交流群](docs/img/qq-group.jpg)
+<p align="center">
+  <img src="docs/img/qq-group.jpg" width="240" alt="RJ0 疑惑交流群">
+</p>
