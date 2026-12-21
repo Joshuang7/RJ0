@@ -211,13 +211,14 @@ cd android
 
 ## 开源许可
 
-本项目采用 **CC BY-NC-SA 4.0（知识共享 署名-非商业性使用-相同方式共享 4.0 国际）** 许可：
+本项目采用 **PolyForm Noncommercial License 1.0.0（PolyForm 非商业许可 1.0.0）**：
 
-- ✅ 可以自由查看、复制、修改、分享（非商业用途）
-- ✅ 署名：保留原作者与出处
-- ✅ 同样方式共享：基于本项目的修改版也需要使用相同许可
+- ✅ **非商业用途**可以自由使用、复制、修改、分发（个人学习、研究、非盈利项目）
+- ✅ 分发或修改后需要附带本许可证（或原文链接）
 - ❌ **不得用于商业用途**（不得出售、不得用于盈利产品/服务、不得作为付费功能提供）
-- 详见 [LICENSE](LICENSE) 与 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+- 商业授权请联系作者
+
+完整条款见 [LICENSE](LICENSE)（官方原文：https://polyformproject.org/licenses/noncommercial/1.0.0）
 
 ---
 
