@@ -1,4 +1,4 @@
-# tonghuashunNotification
+# Tonghuashun_Notification
 
 **同花顺消息提醒助手 · RJ0** —— 把你在同花顺（tonghuashun）关注的大哥（博主）发的帖子**实时推到手机**的 Android App。
 
