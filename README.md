@@ -211,14 +211,12 @@ cd android
 
 ## 开源许可
 
-本项目采用 **PolyForm Noncommercial License 1.0.0（PolyForm 非商业许可 1.0.0）**：
+本项目采用 **MIT License**：
 
-- ✅ **非商业用途**可以自由使用、复制、修改、分发（个人学习、研究、非盈利项目）
-- ✅ 分发或修改后需要附带本许可证（或原文链接）
-- ❌ **不得用于商业用途**（不得出售、不得用于盈利产品/服务、不得作为付费功能提供）
-- 商业授权请联系作者
-
-完整条款见 [LICENSE](LICENSE)（官方原文：https://polyformproject.org/licenses/noncommercial/1.0.0）
+- ✅ 可以自由使用、复制、修改、合并、发布、分发、再授权及销售
+- ✅ 允许商用、闭源再发布
+- ✅ 唯一要求：保留版权声明和许可声明
+- 完整条款见 [LICENSE](LICENSE)
 
 ---
 
