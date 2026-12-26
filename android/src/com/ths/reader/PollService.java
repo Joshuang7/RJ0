@@ -56,9 +56,50 @@ public class PollService extends Service {
         createChannels();
     }
 
+    private void acquireWake() {
+        try {
+            if (wakeLock != null && !wakeLock.isHeld()) wakeLock.acquire();
+        } catch (Throwable ignored) {}
+    }
+
+    private void scheduleRestart(long delayMs) {
+        try {
+            android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            Intent it = new Intent(this, RestartReceiver.class);
+            it.setAction("com.ths.reader.RESTART_POLL");
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
+            PendingIntent pi = PendingIntent.getBroadcast(this, 9001, it, flags);
+            long at = System.currentTimeMillis() + delayMs;
+            if (Build.VERSION.SDK_INT >= 23)
+                am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, at, pi);
+            else
+                am.set(android.app.AlarmManager.RTC_WAKEUP, at, pi);
+        } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        // 用户从最近任务划掉 App：立刻预约复活并尝试重新拉起服务
+        scheduleRestart(3000);
+        try {
+            Intent svc = new Intent(this, PollService.class);
+            svc.setAction("restart");
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc); else startService(svc);
+        } catch (Throwable ignored) {}
+        super.onTaskRemoved(rootIntent);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        startForeground(ONGOING_ID, buildOngoing());
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(ONGOING_ID, buildOngoing(),
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(ONGOING_ID, buildOngoing());
+        }
+        acquireWake();
         if (intent != null && "test_notify".equals(intent.getAction())) {
             java.text.SimpleDateFormat u = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
             u.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
@@ -76,6 +117,8 @@ public class PollService extends Service {
                             try { checkPendingDownload(); } catch (Throwable x) { Log.w(TAG, "dl err " + x); }
                             try { pollOnce(); } catch (Throwable x) { Log.w(TAG, "poll err " + x); }
                             try { pollNotices(); } catch (Throwable x) { Log.w(TAG, "notice err " + x); }
+                            acquireWake();
+                            scheduleRestart(15 * 60 * 1000L);   // 无论发生什么，15 分钟后自查复活
                             // 等这一轮（长轮询最多 25 秒）结束后再排下一轮，避免线程堆积
                             handler.postDelayed(loop, 800);
                         }
@@ -90,6 +133,7 @@ public class PollService extends Service {
     @Override
     public void onDestroy() {
         running = false;
+        scheduleRestart(5000);
         if (handler != null && loop != null) handler.removeCallbacks(loop);
         try { if (wakeLock != null && wakeLock.isHeld()) wakeLock.release(); } catch (Throwable ignored) {}
         super.onDestroy();
